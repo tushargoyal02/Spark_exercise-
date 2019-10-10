@@ -69,18 +69,17 @@ data_schemma = [StructField('age',IntegerType(),True),StructField('name',StringT
 
 # In[38]:
 
+from tpot import TPOTClassifier
+from sklearn.cross_validation import train_test_split
+import pandas as pd 
+import numpy as np
 
-#giving the object for the sche
-finalSchemma = StructType(fields=data_schemma)
+#load the data
+telescope=pd.read_csv('MAGIC Gamma Telescope Data.csv')
 
-
-# In[39]:
-
-
-df =spark.read.json('/home/tushar/spark-2.3.0-bin-hadoop2.7/python/Python-and-Spark-for-Big-Data-master/Spark_DataFrames',schema=finalSchemma)
-
-
-# In[40]:
+#clean the data
+telescope_shuffle=telescope.iloc[np.random.permutation(len(telescope))]
+tele=telescope_shuffle.reset_index(drop=True)
 
 
 df.printSchema()
